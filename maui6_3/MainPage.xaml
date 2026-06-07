@@ -1,0 +1,47 @@
+﻿ ﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="maui6_3.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+
+            <Label Text="Licznik znaków w czasie rzeczywistym"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="#2C3E50"
+                   HorizontalOptions="Center" />
+
+            <Entry Text="{Binding Tekst, Mode=TwoWay}"
+                   Placeholder="Zacznij pisać tutaj..."
+                   MaxLength="150"
+                   FontSize="18" />
+
+            <Border StrokeThickness="1" Stroke="#E0E0E0" Padding="15" BackgroundColor="#FAFAFA">
+                <VerticalStackLayout Spacing="10">
+
+                    <StackLayout Orientation="Horizontal">
+                        <Label Text="Liczba znaków: " FontSize="16" TextColor="#34495E" />
+                        <Label Text="{Binding LiczbaZnakow}" FontSize="16" FontAttributes="Bold" TextColor="#2980B9" />
+                    </StackLayout>
+
+                    <StackLayout Orientation="Horizontal">
+                        <Label Text="Pozostało znaków: " FontSize="16" TextColor="#34495E" />
+                        <Label Text="{Binding PozostaloZnakow}" FontSize="16" FontAttributes="Bold" TextColor="#27AE60" />
+                    </StackLayout>
+
+                    <Label Text="Przekroczono limit!"
+                           TextColor="Red"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           IsVisible="{Binding CzyPrzekroczonoLimit}"
+                           Margin="0,5,0,0" />
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
